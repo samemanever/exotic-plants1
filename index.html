@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exotic Plants | Магазин экзотических растений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b3b2c 0%, #1b6e4f 50%, #2a9d8f 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Декоративные листья на фоне */
+        body::before {
+            content: "🌿";
+            position: fixed;
+            top: 50px;
+            left: 20px;
+            font-size: 120px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+            color: white;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "🍃";
+            position: fixed;
+            bottom: 50px;
+            right: 20px;
+            font-size: 150px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            color: white;
+            z-index: 0;
+        }
+
+        /* Контейнер для всего контента */
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Шапка сайта */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .logo h1 {
+            color: #0b3b2c;
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo span {
+            color: #2a9d8f;
+            font-size: 18px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .cart {
+            background: linear-gradient(135deg, #0b3b2c, #1b6e4f);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Навигация */
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2a9d8f;
+            transition: 0.3s;
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav a:hover {
+            color: #2a9d8f;
+        }
+
+        /* Поиск */
+        .search {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search input {
+            padding: 10px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            width: 300px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .search input:focus {
+            outline: none;
+            border-color: #2a9d8f;
+            box-shadow: 0 0 10px rgba(42, 157, 143, 0.3);
+        }
+
+        .search button {
+            background: linear-gradient(135deg, #0b3b2c, #1b6e4f);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Фильтры */
+        .filters {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .filter-title {
+            color: #0b3b2c;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .filter-group label {
+            color: #2c3e50;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .filter-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2a9d8f;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .price-range input {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 80px;
+        }
+
+        .apply-filter {
+            background: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .apply-filter:hover {
+            background: #1b6e4f;
+        }
+
+        /* Сетка товаров */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Карточка товара */
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .product-badge.sale {
+            background: #f39c12;
+        }
+
+        .product-badge.new {
+            background: #2a9d8f;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #2a9d8f;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            color: #0b3b2c;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            color: #5a6b7a;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            color: #2a9d8f;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .product-price span {
+            color: #95a5a6;
+            font-size: 14px;
+            font-weight: 400;
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #0b3b2c, #1b6e4f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(135deg, #0b3b2c, #1b6e4f, #2a9d8f);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .banner::before {
+            content: "🌿🌱🍃";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 100px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+
+        .banner h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .banner button {
+            background: white;
+            color: #0b3b2c;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .banner button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Подвал */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .footer-section h3 {
+            color: #0b3b2c;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #5a6b7a;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #2a9d8f;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            background: #f0f0f0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .social-links a:hover {
+            background: #2a9d8f;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 1000px;
+            margin: 50px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .modal-close:hover {
+            background: #f0f0f0;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .modal-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .modal-info h2 {
+            color: #0b3b2c;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .modal-price {
+            color: #2a9d8f;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            color: #5a6b7a;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .modal-char {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .modal-char-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Адаптивность для телефона */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .search {
+                width: 100%;
+            }
+            
+            .search input {
+                width: 100%;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .filter-group {
+                flex-wrap: wrap;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .banner h2 {
+                font-size: 24px;
+            }
+            
+            .banner p {
+                font-size: 16px;
+            }
+        }
+
+        /* Для планшетов */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>🌿 Exotic Plants</h1>
+                    <span>Магазин экзотических растений</span>
+                </div>
+                <div class="cart" onclick="showCart()">
+                    🛒 Корзина (<span id="cart-count">3</span>)
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div class="nav">
+                    <a href="#">Главная</a>
+                    <a href="#">Каталог</a>
+                    <a href="#">Новинки</a>
+                    <a href="#">Хиты</a>
+                    <a href="#">Доставка</a>
+                    <a href="#">Контакты</a>
+                </div>
+                
+                <div class="search">
+                    <input type="text" placeholder="Поиск растений..." id="searchInput">
+                    <button onclick="searchPlants()">Найти</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Фильтры -->
+        <div class="filters">
+            <h3 class="filter-title">🌱 Фильтры</h3>
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" class="filter-type" value="indoor"> Комнатные
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-type" value="garden"> Садовые
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-type" value="greenhouse"> Оранжерейные
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" class="filter-category" value="flowering"> Цветущие
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-category" value="foliage"> Декоративные
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-category" value="succulent"> Суккуленты
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-category" value="palms"> Пальмы
+                    </label>
+                    <label>
+                        <input type="checkbox" class="filter-category" value="predator"> Хищные
+                    </label>
+                </div>
+                <div class="price-range">
+                    <span>Цена:</span>
+                    <input type="number" id="min-price" placeholder="от" value="0">
+                    <span>-</span>
+                    <input type="number" id="max-price" placeholder="до" value="20000">
+                    <button class="apply-filter" onclick="applyFilters()">Применить</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Товары -->
+        <div class="products-grid" id="products-grid">
+            <!-- Монстера Альба -->
+            <div class="product-card" onclick="openModal('monstera')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Монстера Альба">
+                    <div class="product-badge">Хит</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Комнатные</div>
+                    <div class="product-name">Монстера Альба</div>
+                    <div class="product-description">Редкая вариегатная монстера с белыми пятнами</div>
+                    <div class="product-footer">
+                        <div class="product-price">5 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Монстера Альба', 5990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Раффлезия -->
+            <div class="product-card" onclick="openModal('rafflesia')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Раффлезия">
+                    <div class="product-badge">Редкое</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Оранжерейные</div>
+                    <div class="product-name">Раффлезия Арнольди</div>
+                    <div class="product-description">Самый крупный цветок в мире, диаметр до 1 метра</div>
+                    <div class="product-footer">
+                        <div class="product-price">15 990 ₽ <span>19 990 ₽</span></div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Раффлезия Арнольди', 15990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Венерина мухоловка -->
+            <div class="product-card" onclick="openModal('venus')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Венерина мухоловка">
+                    <div class="product-badge new">Хищник</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Хищные</div>
+                    <div class="product-name">Венерина мухоловка</div>
+                    <div class="product-description">Ловит насекомых своими листьями-ловушками</div>
+                    <div class="product-footer">
+                        <div class="product-price">1 490 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Венерина мухоловка', 1490)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Баобаб -->
+            <div class="product-card" onclick="openModal('baobab')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Баобаб">
+                    <div class="product-badge new">Новинка</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Садовые</div>
+                    <div class="product-name">Баобаб африканский</div>
+                    <div class="product-description">Карликовый сорт для домашнего выращивания</div>
+                    <div class="product-footer">
+                        <div class="product-price">3 490 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Баобаб африканский', 3490)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Орхидея-призрак -->
+            <div class="product-card" onclick="openModal('ghost')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1525498128493-380d1990a112?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Орхидея-призрак">
+                    <div class="product-badge">Редкое</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Цветущие</div>
+                    <div class="product-name">Орхидея-призрак</div>
+                    <div class="product-description">Исчезающий вид, цветы похожи на парящих призраков</div>
+                    <div class="product-footer">
+                        <div class="product-price">8 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Орхидея-призрак', 8990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Агава американская -->
+            <div class="product-card" onclick="openModal('agave')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1509423350716-5bac541928a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Агава">
+                    <div class="product-badge">Суккулент</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Суккуленты</div>
+                    <div class="product-name">Агава американская</div>
+                    <div class="product-description">Мощное растение с мясистыми листьями, живет до 100 лет</div>
+                    <div class="product-footer">
+                        <div class="product-price">2 490 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Агава американская', 2490)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Цереус (ЗАМЕНЕННАЯ КАРТИНКА) -->
+            <div class="product-card" onclick="openModal('cereus')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1463936575829-25148e1db1b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Кактус Цереус">
+                    <div class="product-badge">Гигант</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Суккуленты</div>
+                    <div class="product-name">Цереус гигантский</div>
+                    <div class="product-description">Самый высокий кактус в мире, вырастает до 20 метров</div>
+                    <div class="product-footer">
+                        <div class="product-price">2 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Цереус гигантский', 2990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- НОВОЕ: Драконово дерево -->
+            <div class="product-card" onclick="openModal('dragon')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1572688484438-313a6e50c333?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Драконово дерево">
+                    <div class="product-badge new">Экзотика</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Драцены</div>
+                    <div class="product-name">Драконово дерево</div>
+                    <div class="product-description">Сок этого дерева красный как кровь дракона</div>
+                    <div class="product-footer">
+                        <div class="product-price">6 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Драконово дерево', 6990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- НОВОЕ: Папоротник древесный -->
+            <div class="product-card" onclick="openModal('fern')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Древесный папоротник">
+                    <div class="product-badge">Реликт</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Папоротники</div>
+                    <div class="product-name">Папоротник древесный</div>
+                    <div class="product-description">Живое ископаемое, растет со времен динозавров</div>
+                    <div class="product-footer">
+                        <div class="product-price">4 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Папоротник древесный', 4990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- НОВОЕ: Лотос орехоносный -->
+            <div class="product-card" onclick="openModal('lotus')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1557318041-1ce374d55ebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Лотос">
+                    <div class="product-badge">Священное</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Водные</div>
+                    <div class="product-name">Лотос орехоносный</div>
+                    <div class="product-description">Священное растение, цветет раз в год</div>
+                    <div class="product-footer">
+                        <div class="product-price">7 990 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Лотос орехоносный', 7990)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- НОВОЕ: Алоказия Полли -->
+            <div class="product-card" onclick="openModal('alocasia')">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1593691509543-55b1c3abf6f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Алоказия">
+                    <div class="product-badge">Хит</div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">Комнатные</div>
+                    <div class="product-name">Алоказия Полли</div>
+                    <div class="product-description">Эффектные стреловидные листья с белыми жилками</div>
+                    <div class="product-footer">
+                        <div class="product-price">3 490 ₽</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('Алоказия Полли', 3490)">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Баннер -->
+        <div class="banner">
+            <h2>🌱 Подписка на редкие растения</h2>
+            <p>Получайте новые экзотические растения каждый месяц со скидкой 20%</p>
+            <button onclick="subscribe()">Оформить подписку</button>
+        </div>
+        
+        <!-- Подвал -->
+        <div class="footer">
+            <div class="footer-section">
+                <h3>Exotic Plants</h3>
+                <p>Магазин экзотических растений №1</p>
+                <p>Работаем с 2015 года</p>
+                <p>Более 5000 довольных клиентов</p>
+                <p>🏆 Лидер продаж 2024</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Каталог</h3>
+                <a href="#">Комнатные растения</a>
+                <a href="#">Садовые растения</a>
+                <a href="#">Оранжерейные</a>
+                <a href="#">Хищные растения</a>
+                <a href="#">Суккуленты</a>
+                <a href="#">Пальмы</a>
+                <a href="#">Водные растения</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Информация</h3>
+                <a href="#">О нас</a>
+                <a href="#">Доставка и оплата</a>
+                <a href="#">Гарантия</a>
+                <a href="#">Блог</a>
+                <a href="#">Контакты</a>
+                <a href="#">
+                    <a href="#">Вакансии</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📞 8 (800) 123-45-67</p>
+                <p>📧 info@exoticplants.ru</p>
+                <p>📍 Москва, ул. Зеленая, 15</p>
+                <p>⏰ Ежедневно 9:00 - 21:00</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                    <a href="#">📱</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="modal-monstera" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('monstera')">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Монстера Альба">
+                </div>
+                <div class="modal-info">
+                    <h2>Монстера Альба (Monstera Alba)</h2>
+                    <div class="modal-price">5 990 ₽</div>
+                    <div class="modal-description">
+                        <p>Редчайшая вариегатная монстера с уникальным белым пигментом на листьях. Каждый лист имеет неповторимый узор.</p>
+                    </div>
+                    <div class="modal-char">
+                        <div class="modal-char-item">🌿 Высота: 40-50 см</div>
+                        <div class="modal-char-item">💧 Полив: умеренный</div>
+                        <div class="modal-char-item">☀️ Освещение: полутень</div>
+                        <div class="modal-char-item">📦 В наличии: 3 шт</div>
+                    </div>
+                    <button class="add-to-cart" style="width: 100%; padding: 15px;" onclick="addToCart('Монстера Альба', 5990); closeModal('monstera')">Добавить в корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Корзина
+        let cart = [];
+        let cartCount = 3;
+
+        function openModal(id) {
+            document.getElementById(`modal-${id}`).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(id) {
+            document.getElementById(`modal-${id}`).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function addToCart(productName, price) {
+            cart.push({name: productName, price: price});
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            alert(`✅ ${productName} добавлен в корзину!`);
+        }
+        
+        function showCart() {
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`В корзине ${cartCount} товаров на сумму ${total} ₽`);
+        }
+        
+        function searchPlants() {
+            let query = document.getElementById('searchInput').value;
+            if(query) {
+                alert(`Поиск: "${query}"\nНайдено 5 растений`);
+            }
+        }
+        
+        function applyFilters() {
+            alert('Фильтры применены!');
+        }
+        
+        function subscribe() {
+            alert('Спасибо за подписку! Проверьте вашу почту');
+        }
+        
+        // Закрытие модального окна по клику вне его
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
